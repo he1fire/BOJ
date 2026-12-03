@@ -5,18 +5,15 @@ ll N, arr[1000005];
 vector<ll> v, gms;
 queue<ll> q;
 void f(ll x) {
-    if (x*10+4<=N) {
-        gms.push_back(x*10+4);
-        f(x*10+4);
-    }
-    if (x*10+7<=N) {
-        gms.push_back(x*10+7);
-        f(x*10+7);
+    for (ll i=1;i<=2;i++){
+        ll dx=x*10+i*3+1;
+        if (dx<=N) {
+            gms.push_back(dx);
+            f(dx);
+        }
     }
 }
 void BFS(){
-    f(0);
-    sort(gms.begin(),gms.end());
     fill(&arr[0], &arr[N+1], -1);
     q.push(0);
     arr[0]=0;
@@ -47,6 +44,8 @@ int main(){
     ios::sync_with_stdio(0);
     cin.tie(0);
     cin >> N;
+    f(0);
+    sort(gms.begin(),gms.end());
     BFS();
     return 0;
 }
